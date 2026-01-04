@@ -487,26 +487,116 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-background">
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <p className="text-sm text-muted-foreground">
-              © 2024 Fusion UI. All rights reserved.
-            </p>
-            <div className="flex gap-6">
-              <Link
-                href="/login"
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/register"
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                Register
-              </Link>
+      <footer
+        className="relative overflow-hidden"
+        style={{ backgroundColor: "rgb(70, 131, 140)" }}
+      >
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image src="/footer-bg.png" alt="" fill className="object-cover" />
+        </div>
+
+        {/* Content */}
+        <div className="relative mx-auto max-w-7xl px-6 py-24 lg:py-48 lg:px-8">
+          {/* Links Grid */}
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5 mb-16">
+            {/* Features */}
+            <div>
+              <h3 className="text-sm font-medium text-white mb-4">Features</h3>
+              <ul className="space-y-3">
+                {["Discover", "Watch", "Notify", "Track"].map((item) => (
+                  <li key={item}>
+                    <Link
+                      href="#"
+                      className="text-sm text-white/90 hover:text-white transition-colors"
+                    >
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            {/* Platforms */}
+            <div>
+              <h3 className="text-sm font-medium text-white mb-4">Platforms</h3>
+              <ul className="space-y-3">
+                {["Twitch", "YouTube", "Douyu", "Huya", "TikTok"].map(
+                  (item) => (
+                    <li key={item}>
+                      <Link
+                        href="#"
+                        className="text-sm text-white/90 hover:text-white transition-colors"
+                      >
+                        {item}
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+
+            {/* Community */}
+            <div>
+              <h3 className="text-sm font-medium text-white mb-4">Community</h3>
+              <ul className="space-y-3">
+                {["Viewers", "Creators", "Partners"].map((item) => (
+                  <li key={item}>
+                    <Link
+                      href="#"
+                      className="text-sm text-white/90 hover:text-white transition-colors"
+                    >
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Company */}
+            <div>
+              <h3 className="text-sm font-medium text-white mb-4">Company</h3>
+              <ul className="space-y-3">
+                {["About", "Blog", "Careers"].map((item) => (
+                  <li key={item}>
+                    <Link
+                      href="#"
+                      className="text-sm text-white/90 hover:text-white transition-colors"
+                    >
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Resources */}
+            <div>
+              <h3 className="text-sm font-medium text-white mb-4">Resources</h3>
+              <ul className="space-y-3">
+                {["Help Center", "API Docs", "Status"].map((item) => (
+                  <li key={item}>
+                    <Link
+                      href="#"
+                      className="text-sm text-white/90 hover:text-white transition-colors"
+                    >
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Section */}
+          <div className="flex flex-wrap items-center gap-4 text-sm text-white/60">
+            <span>© Fusion UI 2026</span>
+            <Link href="#" className="hover:text-white/90 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="#" className="hover:text-white/90 transition-colors">
+              Terms of Service
+            </Link>
           </div>
         </div>
       </footer>
