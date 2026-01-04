@@ -2,6 +2,26 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Project Overview
+
+**Fusion UI** is a live streaming aggregation platform that unifies content from multiple streaming services including Twitch, Douyu, Huya, and TikTok. The platform enables users to:
+
+- Watch live streams from multiple platforms in one place
+- Follow streamers across different platforms
+- Set up live stream notifications for favorite creators
+- Discover content from various streaming ecosystems
+
+This centralized approach eliminates the need to switch between multiple streaming platforms, providing a seamless viewing experience.
+
+### Authentication Requirements
+
+The platform requires user authentication for access. Only the following pages are publicly accessible:
+- Landing page
+- Login page
+- Registration page
+
+All other features and content require users to be logged in.
+
 ## Development Commands
 
 ```bash
