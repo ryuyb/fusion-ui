@@ -1,11 +1,21 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
+  const platforms = [
+    { name: "Twitch", logo: "/logos/twitch.svg" },
+    { name: "YouTube", logo: "/logos/youtube.svg" },
+    { name: "TikTok", logo: "/logos/tiktok.svg" },
+    { name: "Bilibili", logo: "/logos/bilibili.svg" },
+    { name: "Douyu", logo: "/logos/douyu.svg" },
+    { name: "Huya", logo: "/logos/huya2.svg" },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section - Duna-inspired */}
@@ -20,7 +30,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-background/10 dark:bg-background/40" />
 
-        <div className="relative mx-auto w-full max-w-7xl px-6 py-24 lg:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-6 py-12 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -60,34 +70,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats/Features Grid - Duna-inspired minimal cards */}
-      <section className="border-t border-border bg-background py-24 sm:py-32">
+      {/* Platform Carousel - Duna-inspired */}
+      <section className="bg-background py-12 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: "Platforms", value: "4+" },
-              { label: "Unified Experience", value: "100%" },
-              { label: "Live Notifications", value: "Real-time" },
-              { label: "Content Discovery", value: "AI-Powered" }
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-background p-8 sm:p-10"
-              >
-                <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
-                <p className="mt-2 text-3xl font-light tracking-tight text-foreground">{stat.value}</p>
-              </motion.div>
-            ))}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center text-sm font-medium text-muted-foreground"
+          >
+            Built for viewers where streaming matters
+          </motion.p>
+
+          <div className="mt-16 flex relative overflow-hidden before:absolute before:left-0 before:top-0 before:z-10 before:h-full before:w-20 before:bg-gradient-to-r before:from-background before:to-transparent before:content-[''] after:absolute after:right-0 after:top-0 after:h-full after:w-20 after:bg-gradient-to-l after:from-background after:to-transparent after:content-['']">
+            <motion.div
+              transition={{ duration: 30, ease: "linear", repeat: Infinity }}
+              initial={{ translateX: 0 }}
+              animate={{ translateX: "-50%" }}
+              className="flex flex-none gap-16 pr-16"
+            >
+              {[...new Array(2)].fill(0).map((_, index) => (
+                <React.Fragment key={index}>
+                  {[...platforms, ...platforms].map((platform, idx) => (
+                    <Image
+                      key={platform.name + idx}
+                      src={platform.logo}
+                      alt={platform.name}
+                      width={120}
+                      height={40}
+                      className="h-10 w-24 flex-none object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                    />
+                  ))}
+                </React.Fragment>
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Dark Feature Section - Duna-inspired contrast */}
-      <section className="bg-foreground py-24 text-background dark:bg-background dark:text-foreground sm:py-32">
+      {/* Features Section - Duna-inspired */}
+      <section className="border-t border-border bg-background py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -96,31 +119,25 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="text-4xl font-light tracking-tight sm:text-5xl">
-              Everything in one place
+            <h2 className="text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
+              Designed for viewers. Built to scale.
             </h2>
-            <p className="mt-6 text-lg leading-8 opacity-80">
-              A unified streaming experience designed for the modern viewer
-            </p>
           </motion.div>
 
           <div className="mx-auto mt-16 max-w-5xl">
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
               {[
                 {
-                  title: "Unified Viewing",
-                  description: "Watch streams from all platforms in one interface",
-                  icon: "M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504 1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125Z"
+                  title: "Unified experience",
+                  description: "Fusion UI's platform brings all your favorite streams together. Optimized to eliminate platform switching and deliver seamless viewing."
                 },
                 {
-                  title: "Live Notifications",
-                  description: "Get instant alerts when streamers go live",
-                  icon: "M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
+                  title: "Never miss a stream",
+                  description: "Real-time notifications keep you connected — enabling instant alerts when your favorite creators go live."
                 },
                 {
-                  title: "Content Discovery",
-                  description: "Discover new streamers with AI recommendations",
-                  icon: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                  title: "Discover content",
+                  description: "Find new streamers across platforms with AI-powered recommendations tailored to your interests."
                 }
               ].map((feature, index) => (
                 <motion.div
@@ -129,16 +146,11 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="rounded-lg border border-background/10 bg-background/5 p-8 backdrop-blur-sm dark:border-foreground/10 dark:bg-foreground/5"
                 >
-                  <div className="mb-4 inline-flex size-12 items-center justify-center rounded-lg bg-background/10 dark:bg-foreground/10">
-                    <svg className="size-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-                      <title>{feature.title}</title>
-                      <path strokeLinecap="round" strokeLinejoin="round" d={feature.icon} />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-medium">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed opacity-80">{feature.description}</p>
+                  <h3 className="text-lg font-medium text-foreground">{feature.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {feature.description}
+                  </p>
                 </motion.div>
               ))}
             </div>
@@ -146,47 +158,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Circular/Radial Section - Duna-inspired geometric */}
-      <section className="relative overflow-hidden bg-background py-24 sm:py-32">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="size-[600px] rounded-full border border-border/50" />
-          <div className="absolute size-[400px] rounded-full border border-border/30" />
-          <div className="absolute size-[200px] rounded-full border border-border/20" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mx-auto max-w-2xl text-center"
-          >
-            <h2 className="text-4xl font-light tracking-tight text-foreground sm:text-5xl">
-              Built for creators
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">
-              Supporting streamers across Twitch, Douyu, Huya, and TikTok
-            </p>
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-8">
-              {["Twitch", "Douyu", "Huya", "TikTok"].map((platform, index) => (
-                <motion.div
-                  key={platform}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="text-xl font-light text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {platform}
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
+      {/* CTA Section - Duna-inspired */}
       <section className="border-t border-border bg-muted/30 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <motion.div
@@ -196,11 +168,11 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="text-4xl font-light tracking-tight text-foreground sm:text-5xl">
+            <h2 className="text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
               Ready to get started?
             </h2>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
-              Join thousands of viewers who have simplified their streaming experience
+              Join thousands of viewers who have unified their streaming experience.
             </p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -210,7 +182,7 @@ export default function Home() {
               className="mt-10"
             >
               <Button asChild size="lg" className="rounded-full px-8">
-                <Link href="/register">Create Account</Link>
+                <Link href="/register">Get started</Link>
               </Button>
             </motion.div>
           </motion.div>
