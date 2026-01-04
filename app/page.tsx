@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Layers, Bell, Sparkles } from "lucide-react";
 
 export default function Home() {
   const platforms = [
@@ -112,48 +113,73 @@ export default function Home() {
       {/* Features Section - Duna-inspired */}
       <section className="border-t border-border bg-background py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          {/* Stats */}
+          <div className="grid grid-cols-1 gap-12 sm:grid-cols-3 mb-16">
+            {[
+              { value: "6+", label: "Platforms unified" },
+              { value: "100%", label: "Real-time sync" },
+              { value: "∞", label: "Streams available" }
+            ].map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="text-center"
+              >
+                <p className="text-5xl font-normal tracking-tight text-foreground">{stat.value}</p>
+                <p className="mt-3 text-sm font-medium text-muted-foreground">{stat.label}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Heading */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mx-auto max-w-2xl text-center"
+            className="mx-auto max-w-2xl text-center mb-16"
           >
             <h2 className="text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
               Designed for viewers. Built to scale.
             </h2>
           </motion.div>
 
-          <div className="mx-auto mt-16 max-w-5xl">
-            <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
-              {[
-                {
-                  title: "Unified experience",
-                  description: "Fusion UI's platform brings all your favorite streams together. Optimized to eliminate platform switching and deliver seamless viewing."
-                },
-                {
-                  title: "Never miss a stream",
-                  description: "Real-time notifications keep you connected — enabling instant alerts when your favorite creators go live."
-                },
-                {
-                  title: "Discover content",
-                  description: "Find new streamers across platforms with AI-powered recommendations tailored to your interests."
-                }
-              ].map((feature, index) => (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                >
-                  <h3 className="text-lg font-medium text-foreground">{feature.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {feature.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
+          {/* Feature Cards */}
+          <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
+            {[
+              {
+                icon: Layers,
+                title: "Unified experience",
+                description: "Fusion UI's platform brings all your favorite streams together. Optimized to eliminate platform switching and deliver seamless viewing."
+              },
+              {
+                icon: Bell,
+                title: "Never miss a stream",
+                description: "Real-time notifications keep you connected — enabling instant alerts when your favorite creators go live."
+              },
+              {
+                icon: Sparkles,
+                title: "Discover content",
+                description: "Find new streamers across platforms with AI-powered recommendations tailored to your interests."
+              }
+            ].map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                <feature.icon className="h-8 w-8 text-foreground mb-4" />
+                <h3 className="text-lg font-medium text-foreground">{feature.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {feature.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
